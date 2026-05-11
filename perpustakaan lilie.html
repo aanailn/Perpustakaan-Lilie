@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Data Buku Perpustakaan LIlie</title>
+
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(-45deg, #DDD3C9, #ECC4C3, #B97D7B, #928E5E);
+            background-size: 400% 400%;
+            animation: bg 12s infinite;
+            padding: 20px;
+        }
+
+        @keyframes bg {
+            0% {
+                background-position: 0%
+            }
+
+            50% {
+                background-position: 100%
+            }
+
+            100% {
+                background-position: 0%
+            }
+        }
+
+        h2 {
+            text-align: center;
+            color: #575527;
+            font-size: 40px;
+            margin-bottom: 30px;
+        }
+
+        .card {
+            background: #ffffffd9;
+            padding: 25px;
+            border-radius: 25px;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+            margin-bottom: 30px;
+        }
+
+        h3 {
+            color: #575527;
+            font-size: 35px;
+        }
+
+        input {
+            width: 100%;
+            padding: 14px;
+            border-radius: 15px;
+            border: 1px solid #DDD3C9;
+            box-sizing: border-box;
+            font-size: 16px;
+            background: #fff;
+        }
+
+        button {
+            padding: 12px 20px;
+            border: none;
+            border-radius: 15px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            opacity: 0.8;
+        }
+
+        .tambah {
+            background: #928E5E;
+            color: white;
+        }
+
+        .edit {
+            background: #B97D7B;
+            color: white;
+        }
+
+        .hapus {
+            background: #ECC4C3;
+            color: #575527;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+            overflow-x: auto;
+        }
+
+        th {
+            background: #B97D7B;
+            color: white;
+            padding: 15px;
+        }
+
+        td {
+            padding: 15px;
+            text-align: center;
+            background: white;
+            color: #575527;
+        }
+
+        tr:nth-child(even) {
+            background: #f7f2ef;
+        }
+
+        .glitter {
+            position: fixed;
+            width: 5px;
+            height: 5px;
+            background: white;
+            border-radius: 50%;
+            animation: jatuh 5s linear infinite;
+        }
+
+        @keyframes jatuh {
+            from {
+                transform: translateY(-10px);
+                opacity: 1;
+            }
+
+            to {
+                transform: translateY(100vh);
+                opacity: 0;
+            }
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <h2>Data Buku Perpustakaan Lilie</h2>
+
+    <div class="card">
+
+        <h3>Tambah Buku</h3>
+
+        <input type="text" id="kode" placeholder="Kode Buku">
+        <br><br>
+
+        <input type="text" id="judul" placeholder="Judul Buku">
+        <br><br>
+
+        <input type="text" id="pengarang" placeholder="Pengarang">
+        <br><br>
+
+        <input type="text" id="tahun" placeholder="Tahun Terbit">
+        <br><br>
+
+        <button class="tambah" onclick="tambahData()">Simpan</button>
+
+    </div>
+
+    <div class="card">
+
+        <table id="tabelBuku">
+
+            <tr>
+                <th>Kode</th>
+                <th>Judul</th>
+                <th>Pengarang</th>
+                <th>Tahun</th>
+                <th>Aksi</th>
+            </tr>
+
+            <tr>
+                <td>B001</td>
+                <td>Perempuan Di Titik Nol</td>
+                <td>Nawal El-Saadawi</td>
+                <td>2019</td>
+                <td>
+                    <button class="edit">Edit</button>
+                    <button class="hapus" onclick="hapusBaris(this)">Hapus</button>
+                </td>
+            </tr>
+
+            <tr>
+                <td>B002</td>
+                <td>Di Tanah Lada</td>
+                <td>Ziggyzesyazeoviennazabrizkie</td>
+                <td>2021</td>
+                <td>
+                    <button class="edit">Edit</button>
+                    <button class="hapus" onclick="hapusBaris(this)">Hapus</button>
+                </td>
+            </tr>
+
+            <tr>
+                <td>B003</td>
+                <td>Funiculi Funicula (Kōhī Ga Samenai Uchi Ni---Before the Coffee Gets Cold)</td>
+                <td>Toshikazu Kawaguchi</td>
+                <td>2021</td>
+                <td>
+                    <button class="edit">Edit</button>
+                    <button class="hapus" onclick="hapusBaris(this)">Hapus</button>
+                </td>
+            </tr>
+
+            <tr>
+                <td>B004</td>
+                <td>Pulang</td>
+                <td>Leila S. Chudori</td>
+                <td>2021</td>
+                <td>
+                    <button class="edit">Edit</button>
+                    <button class="hapus" onclick="hapusBaris(this)">Hapus</button>
+                </td>
+            </tr>
+
+            <tr>
+                <td>B005</td>
+                <td>Funiculi Funicula 2: Kisah-Kisah Yang Baru Terungkap</td>
+                <td>Toshikazu Kawaguchi</td>
+                <td>2022</td>
+                <td>
+                    <button class="edit">Edit</button>
+                    <button class="hapus" onclick="hapusBaris(this)">Hapus</button>
+                </td>
+            </tr>
+
+            <tr>
+                <td>B006</td>
+                <td>Jika Lukamu Sedalam Laut : Ikhlasmu Harus Seluas Langit</td>
+                <td>Patahan.Ranting</td>
+                <td>2023</td>
+                <td>
+                    <button class="edit">Edit</button>
+                    <button class="hapus" onclick="hapusBaris(this)">Hapus</button>
+                </td>
+            </tr>
+
+            <tr>
+                <td>B007</td>
+                <td>Dona Dona</td>
+                <td>Toshikazu Kawaguchi</td>
+                <td>2023</td>
+                <td>
+                    <button class="edit">Edit</button>
+                    <button class="hapus" onclick="hapusBaris(this)">Hapus</button>
+                </td>
+            </tr>
+
+            <tr>
+                <td>B008</td>
+                <td>Sisi Tergelap Surga</td>
+                <td>Brian Khrisna</td>
+                <td>2023</td>
+                <td>
+                    <button class="edit">Edit</button>
+                    <button class="hapus" onclick="hapusBaris(this)">Hapus</button>
+                </td>
+            </tr>
+
+            <tr>
+                <td>B009</td>
+                <td>Rewrite My Heart : Extended Version</td>
+                <td>esterspy</td>
+                <td>2024</td>
+                <td>
+                    <button class="edit">Edit</button>
+                    <button class="hapus" onclick="hapusBaris(this)">Hapus</button>
+                </td>
+            </tr>
+
+            <tr>
+                <td>B010</td>
+                <td>As Long as the Lemon Trees Grow</td>
+                <td>Zoulfa Katou</td>
+                <td>2025</td>
+                <td>
+                    <button class="edit">Edit</button>
+                    <button class="hapus" onclick="hapusBaris(this)">Hapus</button>
+                </td>
+            </tr>
+
+        </table>
+
+    </div>
+
+    <script>
+
+        function tambahData() {
+
+            let kode = document.getElementById("kode").value;
+            let judul = document.getElementById("judul").value;
+            let pengarang = document.getElementById("pengarang").value;
+            let tahun = document.getElementById("tahun").value;
+
+            let tabel = document.getElementById("tabelBuku");
+
+            let row = tabel.insertRow();
+
+            row.innerHTML = `
+<td>${kode}</td>
+<td>${judul}</td>
+<td>${pengarang}</td>
+<td>${tahun}</td>
+
+<td>
+<button class="edit">Edit</button>
+<button class="hapus" onclick="hapusBaris(this)">Hapus</button>
+</td>
+`;
+
+            document.getElementById("kode").value = "";
+            document.getElementById("judul").value = "";
+            document.getElementById("pengarang").value = "";
+            document.getElementById("tahun").value = "";
+
+        }
+
+        function hapusBaris(button) {
+            let row = button.parentNode.parentNode;
+            row.remove();
+        }
+
+        for (let i = 0; i < 40; i++) {
+
+            let g = document.createElement("div");
+
+            g.className = "glitter";
+
+            g.style.left =
+                Math.random() * window.innerWidth + "px";
+
+            g.style.animationDuration =
+                (Math.random() * 3 + 2) + "s";
+
+            document.body.appendChild(g);
+        }
+
+    </script>
+
+</body>
+
+</html>
